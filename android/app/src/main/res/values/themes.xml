@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.ProximityKey" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#4F9CF9</item>
+        <item name="colorSecondary">#34D399</item>
+    </style>
+</resources>

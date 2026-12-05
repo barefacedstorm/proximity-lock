@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ProximityKey</string>
+    <string name="tile_label">Laptop Lock</string>
+</resources>

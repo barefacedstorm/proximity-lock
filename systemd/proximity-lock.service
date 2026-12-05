@@ -1,0 +1,24 @@
+[Unit]
+Description=Proximity Lock BLE Daemon (Pop!_OS COSMIC + Moto G)
+After=bluetooth.target systemd-logind.service dbus.service
+Wants=bluetooth.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m proximity_lock.cli run --config /etc/proximity-lock/config.json
+Environment=PYTHONPATH=/opt/proximity-lock/linux
+Environment=PYTHONUNBUFFERED=1
+RuntimeDirectory=proximity-lock
+RuntimeDirectoryMode=0755
+Restart=on-failure
+RestartSec=3
+
+# Hardening (keeps D-Bus access to BlueZ & logind)
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectSystem=strict
+ReadOnlyPaths=/etc/proximity-lock
+
+[Install]
+WantedBy=multi-user.target

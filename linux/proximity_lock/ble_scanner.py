@@ -243,10 +243,13 @@ class BlueZScanner:
         """Restart BlueZ LE discovery to force fresh RSSI reports for stationary devices."""
         if self._paused:
             return
+        import time
+
         try:
             if self._discovering:
                 self._adapter_iface().StopDiscovery()
                 self._discovering = False
+                time.sleep(0.1)
             self._start_discovery(quiet=True)
         except Exception as exc:
             if "InProgress" in str(exc):

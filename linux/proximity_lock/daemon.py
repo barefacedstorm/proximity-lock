@@ -222,8 +222,8 @@ class ProximityDaemon:
                 not self._auth_in_progress
                 and self._scanner is not None
                 and self._sm.last_seen_ts is not None
-                and (now - self._sm.last_seen_ts) >= 4.0
-                and (now - self._last_refresh_ts) >= 4.0
+                and (now - self._sm.last_seen_ts) >= 12.0
+                and (now - self._last_refresh_ts) >= 12.0
             ):
                 self._last_refresh_ts = now
                 log.debug("Refreshing BlueZ LE discovery to check stationary beacon")

@@ -1,5 +1,7 @@
 # Proximity Lock (Linux COSMIC + Android)
 
+https://github.com/user-attachments/assets/c75bcc36-e71f-4c17-a896-b9f2546a9760
+
 An ultra-low-battery BLE proximity lock that automatically locks your Linux desktop when you walk away with your Android phone and unlocks it automatically when you return to your desk.
 
 ## Built & Tested Hardware

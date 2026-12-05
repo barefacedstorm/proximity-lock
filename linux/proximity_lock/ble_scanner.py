@@ -239,8 +239,8 @@ class BlueZScanner:
         except Exception as exc:
             log.error("Failed to resume BLE discovery after wake: %s", exc)
 
-    def refresh(self) -> None:
-        """Restart BlueZ LE discovery to reset controller duplicate filtering."""
+    def refresh(self, forget_unbonded_path: str | None = None) -> None:
+        """Restart BlueZ LE discovery to reset both controller and D-Bus caches."""
         if self._paused:
             return
         import time
@@ -260,6 +260,22 @@ class BlueZScanner:
                     if not bool(props.Get("org.bluez.Adapter1", "Discovering")):
                         break
                     time.sleep(0.05)
+
+            # Remove unbonded temporary RPA from BlueZ's D-Bus cache so identical
+            # stationary RSSI values trigger a fresh InterfacesAdded on next packet.
+            if forget_unbonded_path:
+                try:
+                    dev_props = dbus.Interface(
+                        self._bus.get_object("org.bluez", forget_unbonded_path),
+                        "org.freedesktop.DBus.Properties",
+                    )
+                    paired = bool(dev_props.Get("org.bluez.Device1", "Paired"))
+                    bonded = bool(dev_props.Get("org.bluez.Device1", "Bonded"))
+                    if not paired and not bonded:
+                        adapter.RemoveDevice(forget_unbonded_path)
+                except Exception:
+                    pass
+
             self._start_discovery(quiet=True)
         except Exception as exc:
             if "InProgress" in str(exc):

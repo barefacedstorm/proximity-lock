@@ -227,7 +227,7 @@ class ProximityDaemon:
             ):
                 self._last_refresh_ts = now
                 log.debug("Refreshing BlueZ LE discovery to check stationary beacon")
-                self._scanner.refresh()
+                self._scanner.refresh(forget_unbonded_path=self._last_device_path)
 
             decision = self._sm.on_tick(now, locked)
             self._execute_decision(decision.action, self._last_device_path, reason=decision.reason)

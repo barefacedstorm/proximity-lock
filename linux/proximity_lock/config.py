@@ -45,8 +45,9 @@ class Config:
     min_unlock_samples: int = 1
     lock_grace_seconds: float = 2.0
     # Walking away locks in ~2s via lock_rssi; absence_timeout is only the fallback
-    # for sudden radio disappearance and safely spans Android's 15-min RPA MAC rotation.
-    absence_timeout_seconds: float = 30.0
+    # for sudden radio disappearance and safely spans MediaTek duplicate-filter cycles
+    # and Android's 15-min RPA MAC rotation.
+    absence_timeout_seconds: float = 45.0
 
     # On-demand GATT challenge-response settings (disabled by default for instant,
     # zero-flake connectionless unlock on MediaTek BLE + Android 15 RPA).

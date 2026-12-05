@@ -240,16 +240,26 @@ class BlueZScanner:
             log.error("Failed to resume BLE discovery after wake: %s", exc)
 
     def refresh(self) -> None:
-        """Restart BlueZ LE discovery to force fresh RSSI reports for stationary devices."""
+        """Restart BlueZ LE discovery to reset controller duplicate filtering."""
         if self._paused:
             return
         import time
+        import dbus
 
         try:
+            adapter = self._adapter_iface()
+            props = dbus.Interface(
+                self._bus.get_object("org.bluez", self.adapter_path),
+                "org.freedesktop.DBus.Properties",
+            )
             if self._discovering:
-                self._adapter_iface().StopDiscovery()
+                adapter.StopDiscovery()
                 self._discovering = False
-                time.sleep(0.1)
+                deadline = time.monotonic() + 1.0
+                while time.monotonic() < deadline:
+                    if not bool(props.Get("org.bluez.Adapter1", "Discovering")):
+                        break
+                    time.sleep(0.05)
             self._start_discovery(quiet=True)
         except Exception as exc:
             if "InProgress" in str(exc):
